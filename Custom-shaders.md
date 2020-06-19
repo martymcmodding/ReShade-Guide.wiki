@@ -17,6 +17,6 @@ Move all the _effect_ files of your custom shader into one of the folders specif
 
 > **NOTE**
 > Some effects might have their header files in subfolders. As ReShade only searches for effect files (`.fx`), keep this relative folder structure intact. If a .fx file is accompanied by a folder containing headers, move both the .fx file and the folder into an effect search path of your choice.
-> If ReShade cannot find the effect, it will not show up in the GUI after reloading the effects. If the effect it placed correctly but textures cannot be found, ReShade will not throw an error but the effect might perform incorrectly.
+> If ReShade cannot find the effect, it will not show up in the GUI after reloading the effects. If the effect it placed correctly but textures cannot be found, ReShade will tell you in the log.
 
 
