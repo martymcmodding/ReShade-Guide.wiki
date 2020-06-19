@@ -38,6 +38,6 @@ To bring up the ingame GUI, press the GUI hotkey. By default, this is the HOME b
 <img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/main/home.png"
  width="500"/>
 
-ReShade will then guide you through most of the GUI with a little tutorial, it is strongly advised to follow this guide.
+ReShade will then guide you through most of the GUI with a little tutorial, it is strongly advised to follow it!
 
 
