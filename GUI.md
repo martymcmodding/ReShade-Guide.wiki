@@ -27,5 +27,17 @@ This tab contains ReShade specific control knobs. This guide won't cover all of 
 
 **Effect/Texture search paths** are the lists of the folders where ReShade will search for effect files to load. All techniques you see in the Home tab are the ones inside the effect files ReShade found in the folders set here. For reference, textures are just image files some effects require to function. Should you have added custom folders here, press the _Effect Reload Key_ to make ReShade rebuild the list of found effects.
 
+## Log
+
+The log gives you useful information about what happens behind the scenes. Should you encounter any shader problems or if ReShade crashing your game, this log data can be vital to find the culprit. If you report a problem with ReShade _anywhere_ , people will always ask you for the log. Note that yellow hints are warnings, these don't usually cause any problems and can be ignored by you, as they are mostly a hint that a shader is doing something it is not supposed to but ReShade knows how to handle it. So warnings are for the shader developer to fix.
+
+## API Tab (DX9, DX10, DX11, DX12, OpenGL, Vulkan)
+
+The name of this tab depends on what rendering API the game is currently using. It provides some settings to experiment with, should ReShade not find the correct depth buffer, which is vital for many effects to work. More here:
+
+## Statistics
+
+This tab contains information about the performance cost of active shaders, current fps, hardware vendor IDs and more. This tab is almost entirely for shader developers, as a user you will never have to visit this page.
+
 
 
