@@ -39,5 +39,9 @@ The name of this tab depends on what rendering API the game is currently using. 
 
 This tab contains information about the performance cost of active shaders, current fps, hardware vendor IDs and more. This tab is almost entirely for shader developers, as a user you will never have to visit this page.
 
+## About
+
+Listed for completeness. A list of all used libraries and required license attributions.
+
 
 
