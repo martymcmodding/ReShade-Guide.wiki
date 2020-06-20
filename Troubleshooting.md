@@ -28,6 +28,23 @@ When you run into any issues with ReShade, it is important to identify the probl
 * If a single shader does not compile, there are a few possible reasons. You might be using an outdated version of ReShade. Or the shader has a bug. In this case, get in touch with the developer and ask for help.
 * ReShade also shows you what exactly went wrong. Either inspect the log or hover with your mouse over the red colored effect. Analyzing the error message can tell you what is wrong. If you see a huge list of errors, this indicates that the file formatting went wrong, e.g. you saved a website as a shader whose contents are obviously wildly different to valid shader code. In this case, properly download the shader and replace the faulty one (see [Installing Custom Shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders) ).
 
+### Shader does not work
+
+**Cause:** There are several ways in which a shader does "not work". But this is usually the way this question is phrased, but in order to fix this, it's important to find out what happened. We will assume that "the shader does not work" means you enabled it in the GUI and it did not change anything.
+
+**Possible Solutions:** 
+* The effect might have its control knobs set to neutral. Examples would be a saturation shader with the saturation control at 0 (negative values desaturate, positive values saturate). Check the control knobs for the enabled effect in the lower part of the Home tab and play around with them.
+* The shader might require depth buffer access - many ReShade shaders do. If ReShade could not find the correct depth buffer, the shader might not produce any visible output, or make the screen black, or blur it completely - basically the same problem happening on the entire screen. An example would be MXAO - if the depth buffer is empty, MXAO cannot find any geometry features to generate shadows from and subsequently  that ReShade cannot supply at the moment.
+* If the output looks ugly, the effect control knobs might be set to something strange. Here's where the tweaking part comes in - no effect looks perfect out of the box and some preset authors spend months perfecting their settings. Play around with the knobs and see if that improves the result. Or the shader is simply not well made - everyone can program shaders for ReShade and just as there are good games and bad games, there are good and bad shaders. If you have your mind set on a specific effect, search online for a better alternative.
+* If there are obvious graphical bugs, this might be a bug of the shader. The easiest way to get this fixed is contacting the developer - not from ReShade, but from the shader.
+
+### No shaders appear in the list
+
+**Cause:** ReShade could not find any shader files in the specified folders - or there are no folders specified. 
+
+**Solution:** See [installing custom shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders) to find out how to point ReShade to your shaders.
+
+
 
 
 
