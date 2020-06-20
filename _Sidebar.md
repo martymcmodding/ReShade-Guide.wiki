@@ -4,4 +4,5 @@
     * [The GUI](https://github.com/martymcmodding/ReShade-Guide/wiki/GUI)
 * Common Tasks
     * [installing custom shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders)
+* [Troubleshooting](https://github.com/martymcmodding/ReShade-Guide/wiki/Troubleshooting)
     
