@@ -8,7 +8,7 @@ When you run into any issues with ReShade, it is important to identify the probl
 
 **Solution:** Research again what API the game uses and rerun the installation tool. Note that some games can switch between the rendering APIs such as Red Dead Redemption 2, which supports DirectX 12 and Vulkan. If the game is set to Vulkan in the options, it will ignore any DirectX library. In any case, an online search for this specific game + ReShade usually gives you the required information. This wiki won't cover specific games, because there are too many.
 
-**Appendix:** Games on the Unreal Engine and the Source Engine require special treatment.
+**Appendix:** Games on the Source Engine require special treatment, e.g. Half-Life 2. Navigate to the game folder and find where the game .exe file is. ReShade should be next to it (either ``d3d9.dll` or `dxgi.dll`). Copy or move this DLL to the `bin` subfolder in the same location. So for Half-Life 2, the game executable is at ..\Half-Life 2\hl2.exe , the correct place for ReShade is in ..\Half-Life 2\bin\ .
 
 ### ReShade crashes the game at launch
 
