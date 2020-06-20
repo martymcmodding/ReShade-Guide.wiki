@@ -8,5 +8,28 @@ When you run into any issues with ReShade, it is important to identify the probl
 
 **Solution:** Research again what API the game uses and rerun the installation tool. Note that some games can switch between the rendering APIs such as Red Dead Redemption 2, which supports DirectX 12 and Vulkan. If the game is set to Vulkan in the options, it will ignore any DirectX library. In any case, an online search for this specific game + ReShade usually gives you the required information. This wiki won't cover specific games, because there are too many.
 
-### ReShade
+**Appendix:** Games on the Unreal Engine and the Source Engine require special treatment.
+
+### ReShade crashes the game at launch
+
+**Cause:** The causes can be numerous and it's rarely evident what happened.
+**Possible Solution:** 
+
+* For games that use DX10 or higher, there are two different DLL names ReShade can have (see [ReShade primer](https://github.com/martymcmodding/ReShade-Guide/wiki/ReShade-primer) for more information). One is the all-purpose `dxgi.dll`, meaning all games using DirectX 10 or higher will load ReShade when it is renamed to dxgi.dll. This is also what the ReShade installer does by default, it places the ReShade DLL into the game folder and renames it to dxgi.dll for DX10+. However, there are alternate API interface names for each platform, `d3d10.dll` for DirectX 10, `d3d10.1` for DirectX 10.1, `d3d11.dll` for DirectX 11 and so on. So if the game uses DirectX 11, ReShade will have renamed the ReShade DLL to dxgi.dll. To rename ReShade, find the dxgi.dll inside the game folder and give it the correct name (see [PC Gaming Wiki](https://www.pcgamingwiki.com/wiki/Home) if you are not sure).
+
+### Shaders appear red in the list
+
+**Cause:** Shader compilation failed. The causes for that are numerous.
+**Possible Solutions:** 
+
+* If all shaders appear red in the GUI, this indicates that the ReShade.fxh is missing. There are a few functions that every shader requires and instead of everyone implementing their own versions of it, most shader authors agreed to use one single shader module that almost every shader loads, the ReShade.fxh. To fix this, download the ReShade.fxh from the [official ReShade repository](https://github.com/crosire/reshade-shaders) - make sure to click this button to fetch the entire shader repository (some users download the website source code instead of the shaders):
+<img src="https://i.stack.imgur.com/PrvYK.png"
+ width="400"/>
+* If a single shader does not compile, there are a few possible reasons. You might be using an outdated version of ReShade. Or the shader has a bug. In this case, get in touch with the developer and ask for help.
+* ReShade also shows you what exactly went wrong. Either inspect the log or hover with your mouse over the red colored effect. Analyzing the error message can tell you what is wrong. If you see a huge list of errors, this indicates that the file formatting went wrong, e.g. you saved a website as a shader whose contents are obviously wildly different to valid shader code. In this case, properly download the shader and replace the faulty one (see [Installing Custom Shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders) ).
+
+
+
+
+
 
