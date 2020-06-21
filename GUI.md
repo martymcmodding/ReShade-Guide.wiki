@@ -33,7 +33,7 @@ The log gives you useful information about what happens behind the scenes. Shoul
 
 ## API Tab (DX9, DX10, DX11, DX12, OpenGL, Vulkan)
 
-The name of this tab depends on what rendering API the game is currently using. It provides some settings to experiment with, should ReShade not find the correct depth buffer, which is vital for many effects to work. More here:
+The name of this tab depends on what rendering API the game is currently using. It provides some settings to experiment with, should ReShade not find the correct depth buffer, which is vital for many effects to work. More information can be found [here](https://github.com/martymcmodding/ReShade-Guide/wiki/The-Depth-Buffer).
 
 ## Statistics
 
