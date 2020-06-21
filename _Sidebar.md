@@ -2,7 +2,11 @@
 * Getting Started
     * [ReShade primer](https://github.com/martymcmodding/ReShade-Guide/wiki/ReShade-primer)
     * [The GUI](https://github.com/martymcmodding/ReShade-Guide/wiki/GUI)
-* Common Tasks
+* Advanced
     * [installing custom shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders)
-* [Troubleshooting](https://github.com/martymcmodding/ReShade-Guide/wiki/Troubleshooting)
+    * [depth buffer management](https://github.com/martymcmodding/ReShade-Guide/wiki/The-Depth-Buffer)
+    * [Troubleshooting](https://github.com/martymcmodding/ReShade-Guide/wiki/Troubleshooting)
+
+
+
     
