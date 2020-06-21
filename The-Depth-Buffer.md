@@ -14,6 +14,7 @@ The following sections will cover how to check if everything is set up correctly
 
 **Shaders rely on proper input to generate proper output. If a shader works for other users but not for you, it is very likely that this issue is related to the depth settings and the shader is not responsible for it.**
 
+***
 ### Verifying the depth buffer is set up correctly
 
 Open up the ReShade GUI and enable the `DisplayDepth` shader which is included in the standard effects. Should you not have this effect, check the [custom shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders) page to find out how.
@@ -30,13 +31,43 @@ Ideally, the output looks like this (depth increasing with distance, normal buff
  width="800"/>
 
 If that's the case, you're golden and everything is set up correctly! If not, proceed.
-
+***
 ### Fixing depth buffer settings
 
-Here is a flowgraph that covers every case that can happen when depth is improperly set up. Follow it from start to end. 
+There are two ways to do this. DisplayDepth offers you realtime controls to play around with until everything looks right. But these settings have to be copied over to the global preprocessor definitions (controls that are global for every shader and require reloading the shaders each time they have been changed). As this process is counterintuitive, many users miss this, hence this guide will skip the realtime edits and instruct you to change these definitions directly so they are applied immediately.
+
+The following flowgraph covers almost every case:
+
+**If you are at the end, continue reading, as you are not quite done yet!**
 
 <img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/depthflow.png"
  width="1000"/>
 
-Should you end up at "No solution", this is just a limitation of ReShade, on some games it just does not find the correct buffer and there is nothing you can do. 
+Depending on where you ended up, here's how to proceed:
+
+#### Editing global preprocessor definitions
+
+To apply the settings to preprocessor settings, click on the button `Edit global preprocessor definitions` on the **Home** tab. 
+If you installed ReShade via the installer, these 4 settings should be present:
+
+<img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/preproc.png"
+ width="600"/>
+
+Depending on the guide, toggle RESHADE_DEPTH_INPUT_IS_UPSIDE_DOWN or .._IS_REVERSED.
+
+LOGARITHMIC is a special setting that applies to some games, e.g. GTA V and The Witcher 3 _should_ require this setting to be enabled, but the formula will cause the depth buffer to lose a lot of precision, making effects like Ambient Occlusion etc. produce numerous artifacts. As the changes of this setting are very minor and not worth the precision loss, it is recommended to leave this at 0 at all times.
+
+#### API Tab
+
+As mentioned on the [GUI page](https://github.com/martymcmodding/ReShade-Guide/wiki/GUI), the API tab is called according to what rendering API the game is currently using. It can be called DX9, DX10, DX10.1, DX1, DX12, OpenGL or Vulkan. It shows a list of the most likely depth buffer candidates with the currently selected one being highlighted. If the currently selected buffer is empty or its content is wrong, experiment with these settings until you see something via DisplayDepth that resembles the scene.
+As the entries of this tab vary vastly on ReShade version and game, no screenshots here. You'll figure it out ;)
+***
+
+**Should you not be able to fix the depth buffer or in case you are using ReShade on an online game, don’t worry. ReShade can still work magic without the depth buffer, you are only missing out on a fraction of the effects.**
+
+One last comment: I was not completely truthful when I wrote that that there is no solution for ReShade disabling depth access in multiplayer games. ReShade releases are signed and most anticheat software developers whitelist them shortly after they are released. As ReShade is open source, it is possible to compile a ReShade version without this safeguard - but it will not be whitelisted by the anticheat. Should you have procured such a version, use at your own risk.
+
+
+
+
 
