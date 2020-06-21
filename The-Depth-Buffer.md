@@ -15,3 +15,28 @@ The following sections will cover how to check if everything is set up correctly
 **Shaders rely on proper input to generate proper output. If a shader works for other users but not for you, it is very likely that this issue is related to the depth settings and the shader is not responsible for it.**
 
 ### Verifying the depth buffer is set up correctly
+
+Open up the ReShade GUI and enable the `DisplayDepth` shader which is included in the standard effects. Should you not have this effect, check the [custom shaders](https://github.com/martymcmodding/ReShade-Guide/wiki/Custom-shaders) page to find out how.
+
+<img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/dd.png"
+ width="400"/>
+
+By default, the right side will show the depth buffer (linearized with the currently selected method), whereas the left side will show a normal buffer. Since the normals are generated from the depth buffer, any problem with the depth buffer will show up in the normal buffer as well. Should the game have a vast draw distance, the depth buffer may be 
+mostly black indoors, in which case the normal buffer is also very useful.
+
+Ideally, the output looks like this (depth increasing with distance, normal buffer has green areas facing upwards):
+
+<img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/normalvsdepth.png"
+ width="800"/>
+
+If that's the case, you're golden and everything is set up correctly! If not, proceed.
+
+### Fixing depth buffer settings
+
+Here is a flowgraph that covers every case that can happen when depth is improperly set up. Follow it from start to end. 
+
+<img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/depthflow.png"
+ width="1000"/>
+
+Should you end up at "No solution", this is just a limitation of ReShade, on some games it just does not find the correct buffer and there is nothing you can do. 
+
