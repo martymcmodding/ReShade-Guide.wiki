@@ -38,8 +38,6 @@ There are two ways to do this. DisplayDepth offers you realtime controls to play
 
 The following flowgraph covers almost every case:
 
-**If you are at the end, continue reading, as you are not quite done yet!**
-
 <img src="https://raw.githubusercontent.com/martymcmodding/ReShade-Guide/master/wiki-images/depth/depthflow.png"
  width="1000"/>
 
