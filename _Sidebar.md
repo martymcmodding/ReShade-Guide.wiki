@@ -1,5 +1,6 @@
 * [Home](https://github.com/martymcmodding/ReShade-Guide/wiki)
 * Getting Started
+    * [FAQ](https://github.com/martymcmodding/ReShade-Guide/wiki/FAQ)
     * [ReShade primer](https://github.com/martymcmodding/ReShade-Guide/wiki/ReShade-primer)
     * [The GUI](https://github.com/martymcmodding/ReShade-Guide/wiki/GUI)
 * Advanced
